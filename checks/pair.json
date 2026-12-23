@@ -1,0 +1,103 @@
+{
+  "controls": {
+    "2": {
+      "edge_amalgam_control": "not run",
+      "lines": {
+        "clean_joins": 0,
+        "joins": 0,
+        "triad_centres": {
+          "1": 60,
+          "3": 20
+        }
+      },
+      "points": {
+        "clean_joins": 0,
+        "joins": 0,
+        "triad_centres": {
+          "1": 60,
+          "3": 20
+        }
+      }
+    },
+    "3": {
+      "edge_amalgam_control": "not run",
+      "lines": {
+        "clean_joins": 0,
+        "joins": 12960,
+        "triad_centres": {
+          "0": 1080,
+          "2": 2160
+        }
+      },
+      "points": {
+        "clean_joins": 0,
+        "joins": 0,
+        "triad_centres": {
+          "1": 2880,
+          "4": 360
+        }
+      }
+    },
+    "4": {
+      "edge_amalgam_control": "found",
+      "lines": {
+        "clean_joins": 0,
+        "joins": 0,
+        "triad_centres": {
+          "1": 40800,
+          "5": 2720
+        }
+      },
+      "points": {
+        "clean_joins": 0,
+        "joins": 0,
+        "triad_centres": {
+          "1": 40800,
+          "5": 2720
+        }
+      }
+    },
+    "5": {
+      "edge_amalgam_control": "not run",
+      "lines": {
+        "clean_joins": 1170000,
+        "joins": 3510000,
+        "triad_centres": {
+          "0": 130000,
+          "2": 195000
+        }
+      },
+      "points": {
+        "clean_joins": 0,
+        "joins": 0,
+        "triad_centres": {
+          "1": 312000,
+          "6": 13000
+        }
+      }
+    }
+  },
+  "graphs": {
+    "J": {
+      "bipartite": true,
+      "girth": 8,
+      "max_degree": 4,
+      "order": 21,
+      "size": 26,
+      "two_connected": true
+    },
+    "K": {
+      "bipartite": true,
+      "girth": 8,
+      "max_degree": 4,
+      "order": 28,
+      "size": 35,
+      "two_connected": true
+    }
+  },
+  "powers": {
+    "gap": "2/213",
+    "individual": "4/3",
+    "joint": "94/71"
+  }
+}

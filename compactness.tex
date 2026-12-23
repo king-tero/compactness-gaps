@@ -1,0 +1,1138 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial compactness gaps for two and three bipartite graphs},pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory},pdfkeywords={Tur\'an numbers, compactness, subdivisions, generalized quadrangles, random algebraic method}}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{\bfseries Polynomial compactness gaps\\for two and three bipartite graphs}
+\author{Bernardo Quintero}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Forbidding several bipartite graphs can force a smaller polynomial
+extremal number than forbidding any one of them. We give an explicit
+pair of 2-connected graphs of girth eight whose individual extremal
+numbers have order $n^{4/3}$ and whose joint extremal number is
+$O(n^{94/71})$. We then construct a family of three graphs with joint
+extremal number of order $n^{9/7}$ and minimum individual extremal
+number of order $n^{4/3}$. The pair bound uses local moment estimates
+to control intersections of subdivided complete bipartite graphs.
+For the triple, a fixed-centre count gives the upper bound and a random
+polynomial thins a symplectic quadrangle to give a matching lower bound.
+Interpolation of values and first derivatives makes the lower-bound
+proof elementary and gives an explicit, large fixed forbidden graph.
+\end{abstract}
+\begin{quote}\small
+\emph{2020 Mathematics Subject Classification.} 05C35, 05B25, 05D40.\\
+\emph{Keywords.} Tur\'an numbers, compactness, subdivisions, generalized quadrangles, random algebraic method.
+\end{quote}
+
+\section{How much can forbidden graphs interact?}\label{intro}
+
+Can two fixed graphs be much harder to avoid together than either
+one is to avoid alone? We answer this question for two 2-connected
+bipartite graphs of girth eight. A related construction with three
+forbidden graphs determines the joint exponent exactly.
+
+Throughout, graphs are finite and simple, and $n\ge2$.
+Copies are ordinary, unlabelled, non-induced subgraphs.
+For a finite family $\mathcal F$, let $\operatorname{ex}(n,\mathcal F)$
+be the maximum number of edges of an $n$-vertex graph containing no
+member of $\mathcal F$. We abbreviate the singleton case to
+$\operatorname{ex}(n,F)$. All forbidden graphs are fixed as $n$ tends
+to infinity. Constants may depend on them. The notation $X\ll Y$
+means $X\le cY$ for a constant with the dependencies stated locally,
+and $X\asymp Y$ means both inequalities.
+
+The compactness question of Erd\H{o}s and Simonovits~\cite[Conjecture~1]{ES}
+asks, in its nontrivial direction, whether
+$\min_{F\in\mathcal F}\operatorname{ex}(n,F)$ is bounded by a constant
+multiple of $\operatorname{ex}(n,\mathcal F)$.
+The question must be restricted to families whose members contain cycles. The family $\{K_{1,2},2K_2\}$ has
+joint extremal number one and linear individual extremal numbers,
+as explained by Wigderson~\cite{W}. Here every forbidden graph
+contains a cycle.
+
+Write $S_j$ for the one-subdivision of $K_{3,j}$. Its three original
+vertices in the first class are called bases, its $j$ other original
+vertices centres, and the inserted vertices subdivision vertices.
+A centre--base path of length two is called a spoke.
+Figure~\ref{templates} shows the following three constructions.
+\begin{itemize}
+\item Form $J$ from two copies of $S_2$ on bases $x,y,z$ and $x',y,z$,
+sharing only $y,z$. Add a fresh vertex adjacent to $x,x'$.
+\item Take two disjoint copies of $S_3$ and choose a centre--subdivision
+edge in each. To form $K$, identify their endpoints with the roles
+reversed and suppress the duplicate edge.
+\item Form $H_m$ from a vertex $u$ with three internally disjoint paths
+to $y,z,\lambda$ of lengths $2,2,1$. For each $1\le i\le m$, add a
+vertex $v_i$ with internally disjoint paths to $y,z,\lambda$ of lengths
+$2,2,3$. All interior vertices are new and distinct. Write the last
+path as $v_i,c_i,x_i,\lambda$. The initial five-edge tree is the
+\emph{core}, and the seven edges added for each $v_i$ form a \emph{petal}.
+\end{itemize}
+The core and one petal form $S_2$ with centres $u,v_i$ and bases
+$y,z,x_i$. These definitions specify actual graphs, with no additional
+quotients included in the forbidden families.
+
+% A dot is a vertex, including every small dot on a path.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line width=.5pt,
+    main/.style={circle,fill,inner sep=1.85pt},
+    mid/.style={circle,draw,fill=white,line width=.5pt,inner sep=1.15pt},
+    seam/.style={line width=1.4pt},
+    bridge/.style={preaction={draw=white,line width=2.3pt}}]
+  \begin{scope}
+    \coordinate (y) at (1.85,2.27); \coordinate (z) at (1.85,0);
+    \coordinate (x) at (.79,1.14); \coordinate (xx) at (2.91,1.14);
+    \foreach \i/\p in {.10/x,1.48/x,2.22/xx,3.60/xx}{
+      \draw (\i,1.14) node[main]{} -- node[mid]{} (\p);
+      \foreach \t in {y,z} \draw (\i,1.14) -- node[mid,pos=.60]{} (\t);
+    }
+    \draw[bridge] (x) -- (1.85,.68) node[mid]{} -- (xx);
+    \node[main,label=above:$y$] at (y) {};
+    \node[main,label=below:$z$] at (z) {};
+    \node[main] at (x) {}; \node at (.89,1.425) {$x$};
+    \node[main] at (xx) {}; \node at (2.79,1.425) {$x'$};
+    \node at (1.85,-.94) {$J$};
+  \end{scope}
+  \begin{scope}[xshift=4.45cm]
+    \foreach \angle in {0,180}{
+      \begin{scope}[rotate around={\angle:(2.14,1.14)}]
+        \coordinate (a) at (.88,2.28); \coordinate (b) at (.88,0);
+        \coordinate (c) at (.79,1.62);
+        \foreach \x in {.04,1.38}{
+          \foreach \t in {a,b,c} \draw (\x,1.14) -- node[mid]{} (\t);
+          \node[main] at (\x,1.14) {};
+        }
+        \foreach \t in {a,b} \draw (1.89,.97) -- node[mid,pos=.18]{} (\t);
+        \draw[bridge] (c) -- (2.39,1.31);
+        \foreach \t in {a,b,c} \node[main] at (\t) {};
+      \end{scope}
+    }
+    \draw[seam] (1.89,.97) node[main]{} -- (2.39,1.31) node[main]{};
+    \node at (2.14,-.94) {$K$};
+  \end{scope}
+  \begin{scope}[xshift=9.13cm]
+    \coordinate (u) at (1.9,2.30); \coordinate (l) at (1.9,0);
+    \coordinate (y) at (.38,1.80); \coordinate (z) at (3.42,1.80);
+    \coordinate (v) at (.38,.5); \coordinate (w) at (3.42,.5);
+    \foreach \a/\b in {y/v,z/w,y/w}
+      \draw (\a) -- node[mid,pos=.33]{} (\b);
+    \draw[bridge] (z) -- node[mid,pos=.25]{} (v);
+    \foreach \a in {v,w}
+      \draw (\a) -- node[mid,pos=.333]{} node[main,pos=.667]{} (l);
+    \draw[seam] (y) -- node[mid]{} (u) -- node[mid]{} (z);
+    \draw[bridge,seam] (u) .. controls (2.35,1.44) and (2.35,.79) .. (l);
+    \node[main,label=above:$u$] at (u) {};
+    \node[mid,label=below:$\lambda$] at (l) {};
+    \node[main,label=left:$y$] at (y) {};
+    \node[main,label=right:$z$] at (z) {};
+    \node[main,label=left:$v_1$] at (v) {};
+    \node[main,label=right:$v_2$] at (w) {};
+    \node at (1.9,-.94) {$H_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three constructions. Each filled or open dot is a vertex.
+In $K$ the bold edge belongs to both copies of $S_3$, with the roles
+of its ends reversed. The bold tree in $H_2$ is the core. Add further
+copies of a petal at $y,z,\lambda$ to obtain $H_m$.}
+\label{templates}
+\end{figure}
+
+\begin{theorem}\label{pair}
+The graphs $J,K$ satisfy
+\[
+\operatorname{ex}(n,J)=\Theta(n^{4/3}),\qquad
+\operatorname{ex}(n,K)=\Theta(n^{4/3}),\qquad
+\operatorname{ex}(n,\{J,K\})=O(n^{94/71}).
+\]
+Both graphs are bipartite and 2-connected, have girth eight and maximum
+degree four, and have respectively 21 and 28 vertices.
+\end{theorem}
+The elementary graph properties in the theorem follow directly from
+the construction. Each $S_j$ for $j\ge2$ is 2-connected and has girth
+eight. The two copies in $J$ share two vertices and its added path
+is an ear. A cycle crossing between the copies without using that
+ear consists of two $y$--$z$ paths, each of length at least four.
+A cycle using the ear has length at least ten. In $K$, a path
+between the shared edge endpoints that avoids that edge has length
+at least seven in either copy. Thus no new short cycle arises.
+The copies in $K$ also share two vertices, so $K$ is 2-connected.
+The counts are
+\[
+\begin{array}{c|ccc}
+ & |V| & |E| & \Delta\\ \hline
+J&21&26&4\\
+K&28&35&4
+\end{array}
+\]
+and the displayed constructions show that both graphs are bipartite.
+
+The difference between the individual exponent and this joint upper
+exponent is $2/213$. We do not determine the sharp joint exponent
+for this pair.
+
+\begin{theorem}\label{triple}
+Set $m_0=7540^7+25$. For each fixed integer $m\ge m_0$, the family
+$\mathcal F_m=\{C_6,K,H_m\}$ satisfies
+\[
+\operatorname{ex}(n,\mathcal F_m)=\Theta_m(n^{9/7}),\qquad
+\min_{F\in\mathcal F_m}\operatorname{ex}(n,F)=\Theta(n^{4/3}).
+\]
+The upper bound $O_m(n^{9/7})$ holds for every fixed $m\ge2$.
+\end{theorem}
+For $m\ge2$, the graph $H_m$ is bipartite and 2-connected,
+with $6+5m$ vertices and $5+7m$ edges. Indeed, the core together with any one petal forms an $S_2$,
+and these copies share the core. Its girth is eight.
+In the underlying $K_{3,m+1}$ with parts $\{y,z,\lambda\}$ and
+$\{u,v_1,\ldots,v_m\}$, the paths replacing a four-cycle have total
+length at least eight. A longer cycle has at most one path of length
+one and all its other replacement paths have length at least two.
+
+The gap in Theorem~\ref{triple} is exactly
+$4/3-9/7=1/21$, measured from the minimum of the individual extremal numbers. We prove no individual $O(n^{4/3})$
+bound for $H_m$. Whether $C_6$ is needed in $\mathcal F_m$
+remains open here. The two theorems concern different forbidden families.
+
+OpenAI~\cite[Chapter~10, Theorem~1.1]{O} gives a finite-family
+counterexample with joint upper bound $O(n^{21/16})$ and individual
+lower bounds $\Omega(n^{4/3})$. Its upper exponent is smaller than
+$94/71$. Its family includes $C_4,C_6$ and admissible quotients of
+two templates. Our contribution in Theorem~\ref{pair} is to keep
+exactly two graphs. Theorem~\ref{triple} determines the joint
+exponent $9/7$ exactly for a different family of three graphs.
+The geometric witnesses and the template idea come from that work.
+Our $J$ is its template $J_0$. To obtain $K$ from its $K_0$, which
+joins centres $d_1,d_2$ of two disjoint $S_3$ copies by an edge,
+choose subdivision neighbours $t_1,t_2$ and identify $d_1$ with $t_2$
+and $t_1$ with $d_2$. The three resulting copies of the joining edge
+are suppressed to one. These identifications preserve the bipartition
+and are injective within each subdivision. The graph $H_2$ is an
+admissible quotient of $J_0$, obtained by identifying one centre from each block, then their
+subdivision neighbours toward $y$ and toward $z$ respectively,
+and finally identifying their subdivision neighbours toward $x,x'$
+with the joining vertex. The resulting common centre and its
+three incident edges form the five-edge core together with $y,z$. Our proofs below use the explicit graph definitions.
+The distance-two arguments below develop its Lemmas~3.1--3.3 and
+Proposition~4.2. The local moment estimates also build on
+Conlon, Lee and Janzer~\cite[Section~4]{CJL}.
+
+Tardos~\cite[Section~7]{T} records the question of interacting graph
+pairs and the conjectured pair of Faudree and Simonovits consisting
+of $C_4$ and the one-subdivision of $K_4$, citing their manuscript
+\emph{On a class of degenerate extremal graph problems II}.
+Our pair is different. We make no claim concerning that conjectured
+pair or the smallest possible orders of interacting graphs.
+
+The two upper bounds face different intersection problems. In the
+pair problem the host may have many short cycles, so the moment
+estimates must control coincident subdivision vertices before copies
+can be joined. With $C_6$ forbidden, a girth-eight extraction makes
+these intersections rigid. Keeping one centre and its incident
+subdivision vertices then gives the triple upper bound. The lower
+bound keeps each edge of an affine quadrangle when one random
+polynomial vanishes there. Derivative tests separate a bounded set
+of nonsingular petals from rare collections of singular petals.
+
+Section~\ref{reduction} gives the common orientation reduction.
+Sections~\ref{local}--\ref{individual} prove the pair upper bounds.
+Section~\ref{fixed} proves the triple upper bound. Section~\ref{geometry}
+gives the individual geometric lower bounds and the coordinates
+used in Sections~\ref{polynomial}--\ref{thinning} for the matching
+joint lower bound. Section~\ref{scope} discusses the method and
+its limitations.
+
+\section{Reducing to one orientation}\label{reduction}
+Let $G$ be a $K$-free graph.
+Pass to a bipartite subgraph with at least half the edges. For an
+ordered edge \((u,t)\), ask whether, for every set of at most 13
+vertices outside this edge, there is an \(S_3\) that avoids the set
+and contains the edge $ut$, with $u$ a centre and $t$ a subdivision vertex of a spoke at $u$.
+If the answer is yes in both directions, choose a first copy, then
+avoid its other 13 vertices in choosing the second. This gives \(K\).
+
+If \(K\) is absent, orient each edge in a failing direction and
+choose a blocking set witnessing its failure. Keep the more frequent
+direction, say from \(A\) to \(B\). Independently mark every vertex
+with probability \(1/2\) and retain an edge if both endpoints are
+marked and every member of its blocking set is unmarked. Some outcome
+retains at least a \(2^{-15}\) fraction of the oriented edges under
+consideration. Including the bipartite cut and the choice of direction,
+we retain at least $2^{-17}$ of the original edges. An \(S_3\) with original vertices in \(A\) would
+avoid the blocking set at each of its edges incident with a centre.
+This is impossible, as every vertex of the copy is marked.
+
+We use the regularization lemma in the form of
+Conlon, Lee and Janzer~\cite[Lemma~2.1]{CJL}, following Jiang and
+Seiver~\cite{JS}. For each $0<\eta<1$ there is $C=C(\eta)$ such that,
+for $c\ge1$ and sufficiently large $n$, every graph with at least
+$c n^{1+\eta}$ edges has a subgraph on
+$N\ge n^{(\eta-\eta^2)/(2+2\eta)}$ vertices with at least
+$(2c/5)N^{1+\eta}$ edges and maximum degree at most $C$ times
+its minimum degree. We apply this to the marked subgraph,
+keeping the inherited classes. It suffices
+to bound the minimum degree \(d\) by \(O_C(N^{23/71})\) whenever
+the resulting graph \(G\) has \(N\) vertices and maximum degree at
+most \(Cd\). Indeed an input with arbitrarily large ratio to
+\(n^{1+23/71}\) would give such subgraphs with arbitrarily large
+ratio of \(d\) to \(N^{23/71}\), with a fixed \(C\). The same
+reduction with \(1/3\) in place of \(23/71\) applies to \(K\)
+alone. In both applications the regularization constant depends
+only on the target exponent, and the new order is at least a positive
+power of the original one. The edge-count coefficient loses at most
+a constant factor, and the average degree is at most \(Cd\).
+In estimates below the constants may depend on \(C\), and
+we take \(d\) large.
+
+\section{A local incidence bound}\label{local}
+Retain the bipartition and the bounds \(d\le\deg_G(v)\le Cd\)
+from Section~\ref{reduction}. Until Section~\ref{gluing}, the only
+forbidden-subgraph hypothesis we use is the absence of \(S_3\)
+with original vertices in \(A\). Write \(B_t=N_G(t)\) for \(t\in B\).
+A pair in \(A\) is heavy if it has at least nine common neighbours
+in \(G\). The heavy graph is \(K_{3,3}\)-free by greedy choice of
+nine distinct subdivision vertices. Hence any sufficiently large set
+in \(A\) has a constant fraction of its pairs, and also of its triples,
+containing no heavy pair. Indeed a heavy clique of order six is impossible.
+Apply Ramsey's theorem to obtain a triple with no heavy pair in
+every subset of a fixed sufficiently large size, then average.
+
+Join pairs with one to eight common neighbours in a simple graph
+\(R\) on \(A\). Assign each such edge one of its common neighbours
+as its colour. This assignment is fixed for the remainder of the
+pair proof, except where a temporary assignment is explicitly made.
+All bounds are uniform in the assignment. Write \(\Gamma\) for neighbourhoods in \(R\). Its
+maximum degree is \(O(d^2)\) and every colour has support of size
+\(O(d)\).
+
+For \(U\subseteq A\), write \(h=|U|,\ k_t=|B_t\cap U|\) and
+\(e=e(R[U])\). The count of ordered two-edge paths with distinct
+endpoints in \(U\) satisfies
+\begin{equation}
+ P(U):=\sum_{t\in B} k_t(k_t-1)\ll dh+e.                     \label{p1}
+\end{equation}
+Indeed small \(k_t\) contribute \(O(\sum k_t)=O(dh)\), while for
+large \(k_t\) a constant fraction of the pairs give edges of \(R[U]\),
+each counted at most eight times in the blocks. In particular
+$e(R)\asymp Nd^2$. Indeed $|A|,|B|\ge N/(C+1)$ by the degree
+bounds, so $P(A)\gg Nd^2$, whereas $Nd=o(Nd^2)$ as $d$ grows.
+
+For an ordered triple \(T\) of distinct vertices of \(U\), let \(r_U(T)\)
+count common neighbours in \(R[U]\) at which the three edges to \(T\)
+have distinct colours. We need two facts.
+
+\begin{enumerate}
+\item We always have \(r_U(T)\ll d\). At most two centres can have
+   pairwise disjoint sets of colours, since three give the forbidden
+   \(S_3\). The at most six colours in a maximal packing meet the set
+   of colours of every centre, and each occurs on at most \(Cd\)
+   vertices.
+\item If \(T\) contains no heavy pair, it even has \(O(d)\) common
+   neighbours in all of \(R\), without the colour condition. A repeated
+   colour belongs to the common neighbourhood in \(G\) of a pair of
+   the triple. There are at most 24 such colours, each on at most
+   \(Cd\) vertices.
+
+\end{enumerate}
+\textbf{Third moment.} Putting \(W=\sum_T r_U(T)\), we have
+\begin{equation}
+ \sum_T r_U(T)^3 \ll W+d^4 P(U).                            \label{p2}
+\end{equation}
+For sufficiently large \(r=r_U(T)\), the maximal packing argument
+gives a colour \(t\) and a fixed position of \(T\) such that
+\(\gg r\) centres have that colour on the edge to that position.
+These centres and the vertex at this position all belong to \(B_t\).
+There are \(\gg r^3\) ordered triples of such centres with no heavy
+pair. To count them in reverse, choose \(t\), the position, the
+corresponding vertex and the three centres in \(O(k_t^4)\) ways
+for each \(t\) with \(k_t\ge4\). Each of the other two vertices
+of \(T\) is a common \(R\)-neighbour of the centres, giving
+\(O(d^2)\) choices. Since \(\sum_{t:k_t\ge4} k_t^4\ll d^2P(U)\), summing
+gives \(O(d^4P(U))\). Bounded \(r\)
+contributes \(O(W)\). This is the star concentration and reverse
+count from \cite[Lemma~4.5, Corollary~4.6 and proof of Theorem~4.1]{CJL},
+in a localized moment form.
+
+\textbf{Local bound.} We claim
+\begin{equation}
+ P(U)\ll dh+h^{5/3}+d^{1/2}h^{3/2}.                        \label{p3}
+\end{equation}
+We may suppose \(h>0\) and \(e\) larger than a sufficiently large
+constant times \(dh\), so \(P(U)\ll e\). Vertices of degree at least
+\(6Cd\) in \(R[U]\) account for at least \(e\) of the sum of degrees.
+At each such vertex of degree \(k\), greedily choosing three neighbours
+with different colours gives \(\gg k^3\) ordered triples. Therefore
+\[
+ e^3/h^2\ll W,\qquad W^3\le h^6\sum_T r_U(T)^3
+                     \ll h^6(W+d^4 e).
+\]
+If \(W\ge d^4e\), this gives \(e\ll h^{5/3}\). Otherwise
+\(e^8\ll h^{12}d^4\). This proves \eqref{p3}. Applying it to \(A\)
+gives \(Nd^2\ll Nd+N^{5/3}+d^{1/2}N^{3/2}\), hence
+\(d\ll N^{1/3}\). By Section~\ref{reduction} this establishes the individual
+upper bound for \(K\). Also, \(W\ll Nd^6\) for \(U=A\) by maximum
+degree in \(R\), and \(P(A)\ll Nd^2\) by maximum degree in \(G\), so
+\begin{equation}
+ \sum_T r_A(T)^3\ll Nd^6.                                  \label{p4}
+\end{equation}
+
+We need a bound on the blocks meeting $U$ in many points.
+For every $U\subseteq A$ and every real $D\ge2$, with a constant
+depending only on $C$, we have
+\begin{equation}
+  \sum_{t:k_t\ge D}k_t
+     \ll \frac{dh+h^{5/3}}{D}+\frac{h^{3/2}}{\sqrt D}.        \label{p5}
+\end{equation}
+To see this, take \(U\) on one side and only the blocks with
+\(b\le k_t<2b\) on the other, where \(b=2^i D\) and \(i\ge0\).
+Rebuild the coloured graph for this subgraph. It still has no
+\(S_3\) in the given orientation. In \eqref{p1} the small-block bound
+remains \(O(dh)\), since the degrees in \(U\) are at most \(Cd\).
+The colour supports, the two common-neighbour bounds and the bound
+on \(k_t\) are now all \(O(b)\). Thus \eqref{p2} has \(b^4\) in place of
+\(d^4\), and the proof of \eqref{p3} gives
+\(O(dh+h^{5/3}+b^{1/2}h^{3/2})\) for the ordered paths in this
+range, using \(b\ll d\) for nonempty ranges. Divide by \(b/2\)
+and sum the geometric series. This conclusion concerns only actual
+incidences, so it is independent of the temporary colourings.
+The proof of the local bound does not use the maximum degree of
+$R$, which may change during this step. We henceforth return to the original
+colour assignment.
+
+\section{A second count through a block}\label{block}
+All notation from Section~\ref{local} is retained. We will use the third
+moment twice more, this time to separate true multiplicities from
+overlaps of colours. For \(t,s\in B\) put
+\(c(t,s)=|B_t\cap B_s|\). For every \(t\),
+\begin{equation}
+ \sum_s c(t,s)^2\ll d^2.                                    \label{p6}
+\end{equation}
+Indeed \eqref{p1} with \(U=B_t\) bounds the sum of the falling squares
+by \(O(d^2)\), and the first powers have sum at most \(Cd|B_t|\).
+
+For \(v,w\in A\), put
+\[
+ p_{t,v}=|B_t\cap\Gamma(v)|,\quad
+ q_{t,v,w}=|B_t\cap\Gamma(v)\cap\Gamma(w)|.
+\]
+For every \(t\),
+\begin{equation}
+ \sum_v p_{t,v}^3\ll d^4,\qquad
+ \sum_{v,w} q_{t,v,w}^3\ll d^5.                              \label{p7}
+\end{equation}
+For large intersections, count ordered triples with no heavy pair
+inside them. Every such triple in \(B_t\) admits \(O(d)\) common
+\(R\)-neighbours by fact 2, giving \(O(d)\) choices for \(v\) or
+\(O(d^2)\) for \((v,w)\). For bounded intersections use the sums
+of first powers, at most \(O(d^3)\) and \(O(d^5)\), respectively,
+by summing degrees and their squares over \(B_t\).
+
+We distinguish three scales
+\[
+ L=d^{8/23},\qquad H=d^{18/23},\qquad P_0=d^{11/23}.
+\]
+The first limits the intersection of two colour supports, the
+second splits a moment sum, and the third will be used at the
+gluing step. The powers are chosen so that \(H^3=Ld^2\).
+
+For \(t\in B\) and \(v\in A\) let \(U_t(v)\) be the subset of
+\(B_t\cap\Gamma(v)\) consisting of vertices \(u\) for which the
+colour \(s\) of \(uv\) satisfies \(c(t,s)\le L\).
+Write \(p^*_{t,v}=|U_t(v)|\). For an ordered triple
+\(I=(u_1,u_2,u_3)\) in \(B_t\) with no heavy pair and distinct
+entries put \(b_t(I)=|\{v:I\subseteq U_t(v)\}|\).
+
+\textbf{Link estimate.} We have
+\begin{equation}
+  \sum_{t,I} b_t(I)^2\ll Nd^3 H^2,\qquad
+  \sum_{t,v} (p^*_{t,v})^3\ll Nd^3 H.                        \label{p8}
+\end{equation}
+The first estimate is immediate for \(b_t(I)\le H\), since there
+are \(O(Nd^3)\) indices. Suppose \(b=b_t(I)>H\). At each counted
+\(v\) the three colours on the edges to \(I\) include a member
+of a fixed list of at most 30 colours depending only on \(I\).
+For three distinct colours this follows from the maximal packing in
+fact 1, and otherwise a repeated colour is on the list of fact 2.
+For some position, say the first after permuting, a fixed colour
+\(s\) occurs at that position for at least \(b/90\) choices of \(v\).
+Consequently
+\[
+ u_1\in B_s\cap B_t,\qquad c(t,s)\le L,\qquad
+ q_{s,u_2,u_3}\ge b/90.
+\]
+Fix \(s,u_2,u_3\). There are at most eight choices of \(t\), since
+the pair \(u_2,u_3\) is not heavy. There are then at most $L$
+choices of $u_1$. Thus each fixed position has at most $8L$
+preimages in this reverse count. Charge \(b^2\ll q_{s,u_2,u_3}^3/H\) to this
+choice, accounting for the position by a constant. By \eqref{p7} the total
+is \(O(NLd^5/H)=O(Nd^3H^2)\).
+Cauchy--Schwarz now gives \(\sum b_t(I)\ll Nd^3 H\).
+Counting triples in \(U_t(v)\) as in \eqref{p7} gives the second bound
+of \eqref{p8}, with bounded sizes again covered by first powers.
+
+For an ordered triple \(T=(x,y,z)\) in \(A\), call a centre counted
+by \(r(T)=r_A(T)\) good if every pair of its three colours has
+block intersection at most \(L\). Denote the number of good centres
+by \(g(T)\). The two estimates we need are
+\begin{equation}
+ \sum_T (r(T)-g(T))\ll Nd^6/L,\qquad
+ \sum_{T:\,g(T)>C_0} g(T)^3\ll Nd^4 H^2                     \label{p9}
+\end{equation}
+for a sufficiently large constant \(C_0\).
+
+For the first bound, \eqref{p6} gives
+\(\sum_{t,s:\,c(t,s)>L} c(t,s)\ll Nd^2/L\).
+After choosing the two colours and the centre in their intersection,
+there are \(O(d^2)\) choices for the corresponding two bases and
+\(O(d^2)\) for the third. For the second bound, repeat the reverse
+count in \eqref{p2} with good centres only. If \(g(T)>C_0\), a colour \(t\)
+on a fixed spoke, say at \(x\), is shared by a constant fraction
+of the good centres. Choose a triple \(I\) with no heavy pair among
+them in \(\gg g(T)^3\) ways. In reverse, given \(t,I\), choose
+\(x\in B_t\) in \(O(d)\) ways. Both \(y,z\) are counted by
+\(b_t(I)\), since all three centres are good and have colour \(t\)
+at \(x\). Thus the cost is \(O(d\sum_{t,I} b_t(I)^2)\), proving \eqref{p9}.
+
+\section{Many copies on distinct base triples}\label{copies}
+Suppose \(d\ge N^{23/71}\), otherwise the joint bound is immediate.
+There are \(\gg Nd^4\) ordered paths \(u,w,v\) in \(R\) with two
+different colours \(t,s\) in this order. Indeed the degree sum is
+\(\gg Nd^2\), giving the count of two-edge walks by Cauchy--Schwarz,
+and same-colour walks including backtracking number \(O(Nd^3)\).
+Keep only paths with \(p_{t,v},p_{s,u}\le d^{2/3}\).
+The number discarded is at most
+\[
+ 2Cd\sum_{t,v:\,p_{t,v}>d^{2/3}}p_{t,v}
+    \ll Nd^{11/3},
+\]
+because \(u\in B_t\) and \(w\in B_t\cap\Gamma(v)\) for the
+first condition.
+
+Let \(m_{uv}\) count retained paths with fixed ordered endpoints.
+Each fixed colour occurs in at most \(2d^{2/3}\) such paths, by
+the two link restrictions. The paths in pairs with
+\(m_{uv}\ge c d^4/N\) still total \(\gg Nd^4\) for small enough
+fixed \(c>0\). As \(d^4/N\ge d^{21/23}\), we may greedily choose
+three paths with all six colours different in \(\gg m_{uv}^3\)
+ordered ways for each such pair. The three middle vertices in \(R\)
+are distinct, since each edge has one assigned colour. They form the
+base triple of a copy of \(S_2\) with centres \(u,v\), and the
+colours are its six distinct subdivision vertices in \(B\).
+By convexity the number of these ordered copies is at least
+\[
+  c'\,(Nd^4)^3/N^4=c'd^{12}/N.
+\]
+
+Remove the copies with a centre that is not good. By \eqref{p4}, \eqref{p9}
+and Cauchy--Schwarz their number is at most
+\[
+  2\sum_T (r(T)-g(T))r(T)
+  \le 2\left(\sum_T(r(T)-g(T))\right)^{1/2}
+       \left(\sum_T r(T)^3\right)^{1/2}
+  \ll Nd^6/\sqrt L.
+\]
+Remove also copies on triples with \(g(T)>C_0\). Among copies with
+both centres good, these number at most
+\(\sum_{g(T)>C_0}g(T)^3\ll Nd^4H^2\). These estimates use the
+fixed colouring, so an ordered triple and an ordered pair of centres
+specify at most one counted copy.
+
+Finally, discard a base triple $T=(x,y,z)$ if any witness surviving the first two discards
+uses a colour \(t\) at \(y\) with \(p^*_{t,z}>P_0\), or symmetrically
+at \(z\) with \(y\) in place of \(z\). There are at most
+\[
+ O\left(d^3\sum_{t,z:\,p^*_{t,z}>P_0}p^*_{t,z}\right)
+     \ll Nd^6 H/P_0^2
+\]
+such triples, by \eqref{p8}. For fixed \(t,z\), choose \(y\in B_t\), the
+corresponding good centre in \(U_t(z)\), and \(x\) among the
+\(O(d^2)\) neighbours of this centre in \(R\). Each triple now
+supports at most \(C_0^2\) copies.
+
+Write \(\mathcal T\) for the surviving triples. The three error
+terms are bounded, respectively, by constant multiples of
+\[
+Nd^{6-4/23},\qquad Nd^{6-10/23},\qquad Nd^{6-4/23}.
+\] It follows that
+\begin{equation}
+ d^{12}/N\ll Nd^{6-4/23}+|\mathcal T|.                       \label{p10}
+\end{equation}
+We retain the error term throughout, so no assumption about the
+size of its implicit constant is needed.
+
+\section{Gluing without unintended intersections}\label{gluing}
+Fix one remaining witnessing copy for each \(T\in\mathcal T\).
+For each remaining ordered \(y,z\) let \(X\) be the set of retained
+third bases \(x\), and \(M=|X|\). For \(x\in X\) let \(D_x\)
+contain the nine vertices of its fixed copy other than \(y,z\),
+including \(x\). Put \(X_a=\{x\in X:a\in D_x\}\). Then
+\begin{equation}
+ \sum_a |X_a|=9M,\qquad |X_a|\ll d^2 P_0.              \label{p11}
+\end{equation}
+If \(a=x\) there is one possibility, and if \(a\) is a centre
+then \(x\in\Gamma(a)\). A subdivision vertex on the spoke at \(x\)
+requires \(x\in B_a\). On a spoke at \(y\) its centre belongs
+to \(U_a(z)\), of size at most \(P_0\) by the
+discard rule, and each possible centre gives \(O(d^2)\) choices
+for \(x\). The same argument covers the spokes at \(z\).
+
+For \(\lambda\in B\) let \(k_\lambda\) be the number of \(x\in X\)
+adjacent to \(\lambda\) with \(\lambda\notin D_x\). We have
+\(\sum k_\lambda\ge (d-6)M\). Two distinct contributors \(x,x'\)
+with disjoint \(D_x,D_{x'}\) would give \(J\), using \(\lambda\)
+as the fresh vertex. If \(J\) is absent, every ordered pair thus
+shares at least one \(a\). In particular, for each \(\lambda\) with
+\(k_\lambda>0\), one of the nine vertices \(a\) in the set of a
+fixed contributor belongs to the sets of at least
+\(k_\lambda/9\) contributors, counting the fixed one as well.
+
+Let \(D=A_0 d^{15/23}\) for a sufficiently large constant \(A_0\).
+With \(h_a=|X_a|\), \eqref{p5} gives
+\[
+\begin{aligned}
+ (d-6)M
+ &\le 9ND+9\sum_a \sum_{\lambda:\,|B_\lambda\cap X_a|\ge D}
+                   |B_\lambda\cap X_a|\\
+ &\le 9ND+C_1\sum_a\left(
+   \frac{dh_a+h_a^{5/3}}D+\frac{h_a^{3/2}}{\sqrt D}\right).
+\end{aligned}
+\]
+Indeed the first term covers \(k_\lambda<9D\), and otherwise the
+chosen \(a\) is included in the inner sum. By \eqref{p11} we have
+\(h_a\ll d^{57/23}\), so \(h_a^{2/3}/D\ll d/A_0\) and
+\(\sqrt{h_a/D}\ll d^{21/23}/\sqrt{A_0}\).
+As \(\sum h_a=9M\), first choosing \(A_0\) large and then \(d\)
+large makes the last sum including its coefficient at most \(dM/2\).
+Thus \(M\ll N d^{-8/23}\) for every \(y,z\).
+Now \eqref{p10} gives
+\[
+ d^{12}/N\ll Nd^{6-4/23}+N^3 d^{-8/23}.
+\]
+If the first term dominates, \(d^{6+4/23}\ll N^2\).
+Otherwise \(d^{12+8/23}\ll N^4\). Both give \(d\ll N^{23/71}\),
+as claimed.
+
+\section{The individual upper bound for the first graph}\label{individual}
+We now assume only that \(J\) is absent. Take a bipartite cut and
+regularize at exponent \(1/3\) as in Section~\ref{reduction}, omitting the
+orientation and marking steps. We explain why the third moment
+argument still works when the graph may contain many copies of
+\(S_3\).
+
+Change the heavy threshold from 9 to 13 and build \(R\) on pairs
+with one to twelve common neighbours. There is no heavy clique of
+order eight. On its eight vertices we could realize \(J\) by using
+distinct common neighbours for its thirteen two-edge paths, including
+the joining path. Thus the same Ramsey bound holds, with a changed
+constant, and \eqref{p1} still gives \(e(R)\asymp Nd^2\). Consequently the
+sum of \(r(T)=r_A(T)\) over all triples is \(\asymp Nd^6\), by
+the three-colour greedy count of Section~\ref{local} and maximum degree.
+
+Call a triple robust if it has twenty centres with pairwise disjoint
+colour sets, each of size three. For fixed \(y,z\), at most one
+\(x\in B_t\) gives a robust triple \((x,y,z)\), for every \(t\).
+Otherwise take two such vertices \(x,x'\). For the first triple
+choose two centres avoiding \(x'\) and the colour \(t\). For the
+second choose two centres avoiding \(x\), the first two centres,
+\(t\) and the six used colours. Each forbidden centre or colour
+rules out at most one of the twenty candidates in the corresponding
+family. This gives \(J\), with \(t\) on the joining path.
+
+The robust triples account for only \(O(Nd^5)\) in the sum of \(r(T)\).
+Indeed, for each \(u\in\Gamma(y)\cap\Gamma(z)\) there are at most
+\(Cd\) robust choices of \(x\in\Gamma(u)\), since \(\Gamma(u)\)
+is covered by the at most \(Cd\) blocks containing \(u\). Sum over
+\(u\) and the \(O(d^4)\) ordered choices of \(y,z\) at \(u\).
+
+For the nonrobust triples a maximal packing now uses at most 57
+colours, so the bound \(O(d)\) for the number of rainbow centres
+holds for them. If there is no heavy pair, they have \(O(d)\)
+common neighbours even without the colour restriction. To repeat \eqref{p2}
+for nonrobust triples it remains to check that we can choose the
+three centres in \(B_t\) to form a nonrobust triple with no heavy
+pair. In any sufficiently large subset of \(B_t\) of size \(h\),
+there are \(\gg h^3\) ordered triples with no heavy pair, and at
+most \(h^2\) robust ones by the preceding uniqueness property.
+Thus a constant proportion is available as required.
+The reverse count gives
+\(\sum_{T\ \mathrm{nonrobust}}r(T)^3\ll Nd^6\).
+By H\"older,
+\[
+  (Nd^6)^3\ll
+  \left(\sum_{T\ \mathrm{nonrobust}}r(T)\right)^3
+  \le N^6\sum_{T\ \mathrm{nonrobust}}r(T)^3\ll N^7d^6.
+\]
+This proves \(d\ll N^{1/3}\), finishing the individual bound.
+
+\section{Counting petals from one fixed centre}\label{fixed}
+Fix $m\ge2$, and let $G$ be an $n$-vertex graph avoiding $\mathcal F_m$. By
+Gy\H{o}ri, Kensell and Tompkins~\cite[Theorem~1]{GKT}
+we can keep at least \(3/8\) of its edges in a bipartite subgraph
+of girth at least eight.
+
+Apply the reduction of Section~\ref{reduction}, before regularization,
+to obtain a bipartition $A\cup B$ with no $S_3$ having its original
+vertices in $A$. This preserves a fixed positive fraction of the
+edges and the girth-eight property.
+
+By successively deleting low-degree vertices we can now assume that
+the minimum degree \(d\) is at least a constant times the original
+edge count divided by \(n\). More explicitly, starting with \(e>0\)
+edges after marking, delete vertices of degree less than \(e/(2n)\).
+At least \(e/2\) edges remain. We need only show \(d=O_m(n^{2/7})\)
+for \(d\) large.
+
+On \(A\) join two distinct vertices when they have a common neighbour.
+Call them related and colour their pair by that neighbour. The colour
+is unique, and all pairs of any triangle have the same colour. These
+facts follow from the absence of four- and six-cycles. For unrelated
+distinct \(y,z\), their common neighbours in this auxiliary graph form
+an independent set. Otherwise two related members would make triangles
+with \(y\) and \(z\), forcing \(y,z\) to be related. Thus a triple
+of pairwise unrelated vertices has at most two common neighbours.
+Three would give an \(S_3\), since a repeated colour would relate
+two vertices of the triple or two of their common neighbours.
+
+Fix \(u\in A\). Let \(D\) be its degree in the bipartite graph and
+\(b\) its number of related vertices, so \(b\ge D(d-1)\).
+For each vertex \(v\in A\) distinct from and unrelated to \(u\)
+let \(Z_v\) consist of the vertices related to both \(u,v\).
+The nonbacktracking four-edge walks from \(u\) are precisely
+the choices of \(v\) and a member of \(Z_v\), since the girth
+is at least eight. Hence
+\[
+                  \sum_v |Z_v|\ge b(d-1)^2 .
+\]
+If \(b(d-1)^2<6n\) we already have \(d=O(n^{1/4})\).
+Otherwise count ordered triples of distinct elements \(y,z,x\)
+of \(Z_v\). They are pairwise unrelated and give a copy of \(S_2\).
+There are
+\begin{equation}
+            \gg b^3(d-1)^6/n^2                               \label{e2}
+\end{equation}
+such choices including \(v\), by convexity or by ignoring sets
+of size less than three and taking a third moment.
+
+Group these choices by \(y,z\) and the colour \(\lambda\) of \(ux\).
+There are at most \(b^2D\) groups. Within one group, distinct choices
+have distinct \(x\), since \(u\) and at most one other centre cover
+\(x,y,z\). They also have distinct \(v\). Otherwise \(v,x,x'\)
+would make a triangle of colour \(\lambda\), relating \(u\) to \(v\).
+All centres including \(u\) belong to the independent set of common
+neighbours of \(y,z\). No \(x_i\) can be a centre since it is unrelated
+to \(y\). All subdivision vertices on the spokes of distinct centres
+are distinct by independence. At \(u\) the three colours are fixed,
+and distinct. Thus \(m\) choices in the group give an honest \(H_m\).
+Comparison with \eqref{e2} gives
+\[
+ b^3(d-1)^6/n^2\ll_m b^2D,\qquad (d-1)^7\ll_m n^2.
+\]
+This proves the joint upper bound without any maximum-degree assumption.
+
+\section{Symplectic quadrangles and individual lower bounds}\label{geometry}
+Over a finite field \(E\) of order \(Q\), take the incidence graph
+of the projective points and the totally isotropic projective lines
+of a four-dimensional nondegenerate alternating space. We denote it
+by \(W(Q)\), using \emph{line} for a two-dimensional vector subspace.
+This is the classical symplectic generalized quadrangle
+\cite{PT}, whose incidence graphs give the familiar girth-eight
+constructions~\cite{Benson}. There are $(Q^4-1)/(Q-1)=(Q+1)(Q^2+1)$ projective points.
+The incidence graph has this many vertices in each part and degree $Q+1$.
+Indeed, the lines at a point correspond to the projective points
+of the two-dimensional quotient of its perpendicular space by the
+point. Two points determine at most one line, and a projective
+triangle of pairwise incident lines with three distinct intersections
+would span a totally isotropic subspace of dimension at least three.
+Thus the girth is at least eight. In an \(S_2\) the bases are pairwise
+unrelated. If two were related, the triangles through either centre
+would force repeated colours in the copy.
+
+For point bases \(x,y,z\), two distinct centres force \(x,y,z\)
+to lie in a vector plane, by taking the perpendicular space of the
+span of the centres. This plane is the span of \(y,z\) and is
+nondegenerate since \(y,z\) are unrelated. No two distinct points in
+it can lie on a common isotropic line. In \(H_m\) the distinct
+third bases \(x_i\) would all lie on the line \(\lambda\).
+This excludes \(H_m\) in this orientation for \(m\ge2\), in every characteristic.
+
+For line bases \(y,z\), fix also the line \(u\) and point \(\lambda\)
+of the core. Any core extending to a petal has disjoint \(y,z\), so
+the alternating pairing identifies them as dual spaces. Take dual
+bases \(e_1,e_2\) of \(y\) and \(f_1,f_2\) of \(z\), with
+\(\langle e_i,f_j\rangle=\delta_{ij}\), chosen so that
+\[
+ u=\langle e_2,f_1\rangle_{\rm span},\qquad
+ \lambda=[e_2+\kappa f_1],\quad \kappa\in E^\times .
+\]
+Indeed take \(e_2\) on \(u\cap y\). The annihilator of \(e_2\)
+in \(z\) is \(u\cap z\), and \(\lambda\) is neither intersection.
+Write \(l=e_2+\kappa f_1\).
+
+A new centre \(v\) meets \(y,z\), with the intersection on \(y\)
+different from \([e_2]\). In these coordinates isotropy gives, for some \(t\in E\),
+\[
+ a=e_1+t e_2,\qquad b=f_2-t f_1,\qquad v=\operatorname{span}(a,b).
+\]
+The point of \(v\) collinear with \(\lambda\) is uniquely determined,
+since \(\langle l,a\rangle=-\kappa\) and \(\langle l,b\rangle=1\).
+
+Consequently \(c=[a+\kappa b]\) and
+\begin{equation}
+ x=\operatorname{span}(l,a+\kappa b),\qquad
+ a+\kappa b=e_1+\kappa f_2+t(e_2-\kappa f_1).                 \label{e3}
+\end{equation}
+These formulae give two different obstructions.
+
+\begin{itemize}
+\item In even characteristic \(x\) is fixed, so two petals with distinct
+  \(x\)'s are impossible. Together with the point argument this
+  excludes \(H_m\).
+\item In odd characteristic \(x\) determines \(t\), since \(e_2-\kappa f_1\)
+  and \(l\) are independent. Thus no three line bases have three
+  centres in a subdivided \(K_{3,3}\). Indeed one centre supplies
+  \(u\) and its meeting point \(\lambda\) with the third base \(x\).
+  The other two would give two values of \(t\) for the same \(x\).
+  This excludes \(K\), which needs both orientations.
+
+\end{itemize}
+This proves the individual lower bounds for $K$ and $H_m$ by choosing \(Q\) from
+powers of two or powers of three and adding isolated vertices. Consecutive powers of two or three change
+the order by a bounded factor, so the lower bounds hold for every
+sufficiently large $n$.
+The classical bound $\operatorname{ex}(n,C_6)=O(n^{4/3})$
+\cite{BS} also follows from the
+girth-eight extraction in Section~\ref{fixed} and the radius-three tree at
+minimum degree $d$, which contains at least
+$1+d+d(d-1)+d(d-1)^2$ distinct vertices. Thus the minimum in Theorem~\ref{triple} is of order \(n^{4/3}\).
+The even-characteristic examples avoid both \(C_6\) and \(H_m\),
+and the odd-characteristic examples avoid both \(C_6\) and \(K\).
+Thus \(\operatorname{ex}(n,\{C_6,H_m\})\) and
+\(\operatorname{ex}(n,\{C_6,K\})\) both have order \(n^{4/3}\).
+
+We now exclude $J$ from the even-characteristic quadrangles,
+completing the lower bounds in Theorem~\ref{pair}.
+For point bases, each $S_2$ forces its three bases into the
+nondegenerate vector plane spanned by the shared bases $y,z$.
+Thus $x,x'$ cannot lie on a common isotropic line, which rules out
+the added joining path.
+
+For line bases $y,z$, the pairing identifies $z$ with the dual of $y$.
+Choose an isomorphism $D_0:y\to z$ so that
+$\langle a,D_0a'\rangle$ is alternating and nondegenerate.
+The common transversals of $y,z$ are precisely
+$\operatorname{span}(a,D_0a)$, indexed by projective directions $[a]$ in $y$.
+A third line base, disjoint from $y,z$, is the graph of an invertible
+map $W_0:y\to z$. Each meeting with a common transversal supplies
+an eigendirection of $D_0^{-1}W_0$. If two different directions have
+eigenvalues $\alpha,\beta$, isotropy of that graph gives
+\[
+(\alpha+\beta)\langle a,D_0a'\rangle=0.
+\]
+In characteristic two these eigenvalues coincide, so two directions
+force $W_0$ to be a scalar multiple of $D_0$. Distinct such graphs
+are disjoint. The two third line bases in $J$ therefore cannot meet
+at its joining vertex. This excludes $J$ in both orientations.
+Together with the upper bounds in Sections~\ref{local},
+\ref{gluing} and~\ref{individual}, this completes Theorem~\ref{pair}.
+
+\section{Interpolation and nonsingular solutions}\label{polynomial}
+We keep each edge according to one random polynomial. To control
+the maximum number of surviving petals we will test the derivatives
+as well as the values. We include elementary proofs of the two
+needed facts over a field \(k\).
+
+\begin{lemma}\label{interpolation}
+At $s$ distinct points of $k^r$, one can prescribe all values and
+first derivatives of a polynomial of total degree at most $2s-1$.
+\end{lemma}
+\begin{proof}
+For a chosen point take a product of \(s-1\)
+affine linear forms equal to one there, one vanishing at each other
+point. Its square has zero value and zero derivative at all other
+points. Multiplying that square by an affine linear polynomial gives
+arbitrary value and gradient at the chosen point, by the product
+rule. Sum these polynomials. In particular a uniform random polynomial
+over a finite field, of total degree at most $d_0$ for any fixed $d_0\ge2s-1$, gives independent
+uniform values and gradients, since this is a surjective linear map
+of coefficient spaces.
+\end{proof}
+
+\begin{lemma}\label{nonsingular}
+Let $f_1,\ldots,f_r$ be polynomials of degree at most $D$ in $r$
+variables over a field $k$. At most $(D+1)^r$ of their common zeros
+in $k^r$ have invertible Jacobian.
+\end{lemma}
+\begin{proof} Add \(\tau X_i^{D+1}\)
+to \(f_i\) with \(\tau\) an indeterminate. Each such zero lifts to
+a solution of the perturbed system in \(k[[\tau]]^r\). Having solved
+through degree \(j-1\), choose the vector coefficient of \(\tau^j\)
+by solving the linear system with the original Jacobian, for
+\(j\ge1\). The perturbation has a factor \(\tau\), so it adds only
+known terms at that step. Different constant terms give different
+solutions over \(k((\tau))\). The quotient by the perturbed equations
+over this field has dimension at most \((D+1)^r\), since replacing
+\(X_i^{D+1}\) by \(-f_i/\tau\) lowers total degree. Only the
+monomials with all exponents at most \(D\) are needed, and we never
+divide by $D+1$. In the later application $D+1=7540$, so this
+avoids excluding odd characteristics dividing that integer. Evaluation onto any
+finite set of different solutions is surjective by ordinary polynomial
+interpolation. This proves the bound.
+\end{proof}
+
+\section{Thinning the odd quadrangle}\label{thinning}
+Take \(k=\mathbb F_q\) of odd order and \(E=\mathbb F_{q^7}\).
+Thus \(Q=q^7\). We work in a fixed affine chart of \(W(Q)\).
+
+In fixed symplectic coordinates keep points with first coordinate
+one after normalization and lines which are graphs of symmetric
+two-by-two matrices over the first two coordinates. Such a line
+is totally isotropic since the form on \((a,b),(a',b')\) is
+\(a\cdot b'-a'\cdot b\). There are \(Q^3\) points, \(Q^3\)
+lines and \(Q^4\) edges, since each retained line has \(Q\)
+retained points. Each chart point lies on \(Q\) chart lines. Specifying
+the image of a vector with first coordinate one imposes two independent
+linear conditions on a symmetric two-by-two matrix.
+
+Encode an edge by the four normalized coordinates of its point
+and the six Plücker coordinates of its line normalized by the first
+minor. The latter are the coordinates of the exterior product of a
+basis, divided by that minor, which is nonzero in this chart.
+This encodes incidences injectively. In a fixed \(k\)-basis of
+\(E\), each edge is a vector in \(k^{70}\). Choose a uniform
+polynomial \(F\) on this space of total degree at most \(359\).
+Keep the edges where \(F\) vanishes. Their expected number is
+\(Q^4/q=q^{27}\).
+
+\textbf{A fixed core.} Take the core in its line orientation. Consider
+only cores of the full chart extending to a petal there, before the
+random choice. The number of such labelled cores is at most \(Q^8\).
+Indeed \(u\) has \(Q^3\) choices, \(y,z\) meeting it each at most
+\(Q^2\) choices as every chart point has degree \(Q\), and \(\lambda\)
+at most \(Q\). The two other points are determined.
+
+For this core, \eqref{e3} parametrizes all possible petals. Regard \(t\)
+as a vector \(T\in k^7\). The seven edge maps \(E_j(T)\) correspond
+to
+\begin{equation}
+ (y,[a]),\ (v,[a]),\ (z,[b]),\ (v,[b]),\
+ (v,c),\ (x,c),\ (x,\lambda).                              \label{e4}
+\end{equation}
+Only parameters giving actual embeddings in the chart are considered.
+At a fixed core in odd characteristic, distinct parameters give petals
+disjoint outside the core. The points $[a],[b],c$ each determine $t$,
+and they lie respectively on $y$, on $z$, and off both lines.
+The line $v$ meets $y,z$, while $x$ is disjoint from them, and both
+lines determine $t$. These facts rule out all unintended equalities
+between the five new objects of different petals.
+We record two properties at all such parameters.
+
+\begin{enumerate}
+\item Each \(E_j\) can be written with a common denominator for its
+   coordinates, of numerator and denominator degrees at most 21 over
+   \(k\), with denominator nonzero there. Before normalization, the
+   point vectors have degree at most one in \(t\), and line vectors
+   degree at most two by taking exterior products. The basis used
+   for \eqref{e3} differs from the chart basis by a fixed linear map. If
+   numerator and denominator over \(E\) have degree at most \(\rho\),
+   expansion over \(k\) gives coordinate polynomials of degree at
+   most \(\rho\) before division. To divide, solve the seven-by-seven
+   linear system of multiplication by the denominator in \(E\).
+   Cramer's rule gives degree at most \(7\rho\) for both numerator and
+   denominator, with the same determinant for all coordinates of
+   that point or line. To combine the point and line coordinates,
+   multiply point numerators by the line denominator and line
+   numerators by the point denominator. The degree bound is $7+14=21$. These are rational identities, so the calculation
+   respects formal differentiation even in small characteristic.
+\item Each differential \(dE_j\) is injective on \(k^7\). For the first
+   six maps, the point is represented by a vector \(h_0+t h_1\) with
+   \(h_0,h_1\) independent over \(E\). For the last map use instead
+   the line coordinate \(l\wedge(a+\kappa b)\). Independence follows
+   from \eqref{e3} in odd characteristic, since the coefficient of \(t\)
+   is \(-2\kappa e_2\wedge f_1\) and the constant term is independent
+   of it. Normalization of such a vector by
+   any nonzero coordinate gives a map with nonzero derivative over
+   \(E\), since \(h_1\) is not a multiple of \(h_0+t h_1\).
+   The differential in \(k\)-coordinates acts on increments in \(E\)
+   by multiplication by this vector derivative and thus has rank
+   seven over \(k\). Equivalently one may substitute \(t+\epsilon h\)
+   with \(\epsilon^2=0\) into the same division formula.
+
+\end{enumerate}
+Call a surviving petal singular if the seven functions \(F(E_j(T))\)
+have singular Jacobian at its parameter. Multiply each function by
+the \(359\)th power of its common denominator. This gives seven
+polynomials of degree at most \(21\cdot359=7539\) over \(k\).
+At a valid surviving parameter the multiplication just rescales
+each Jacobian row by a nonzero scalar. The additional derivative
+term vanishes because $F(E_j(T))=0$. This remains true if the
+characteristic divides $359$. By Lemma~\ref{nonsingular} there are at
+most \(7540^7\) nonsingular surviving petals at this core. Indeed
+a parameter specifies the two lines and all three points of the
+petal uniquely.
+
+\textbf{Controlling singular petals.} Suppose a core survives with \(25\)
+singular surviving petals, pairwise disjoint outside the core. Call
+the core bad. Select candidate
+collections in the original chart, requiring distinct embeddings with
+all the prescribed disjointness. For each such collection, all \(5+25\cdot7=180\)
+edges are distinct. The probability all survive is \(q^{-180}\).
+Conditional on survival of all these edges, their gradients are still uniform and
+independent, by Lemma~\ref{interpolation} since \(2\cdot180-1=359\).
+For each petal the chain rule composes seven independent uniform
+linear functionals on \(k^{70}\) with the seven injective differentials
+in \eqref{e4}. Each resulting row is uniform on the dual of \(k^7\), since
+every linear functional on a subspace extends to the full space.
+These rows are all independent, also across petals. A random
+seven-by-seven matrix is singular with probability at most
+\(\sum_{i=0}^6 q^{i-7}\le 2/q\), by exposing its rows in order.
+
+There are at most \(Q^{25}\) ordered choices of parameters per
+core. By a union bound the expected number of bad cores is at most
+\begin{equation}
+         Q^{8+25}q^{-180}(2/q)^{25}=2^{25}q^{26}.            \label{e5}
+\end{equation}
+
+Delete one of the five core edges per bad core. Some outcome has
+at least \(q^{27}-2^{25}q^{26}\) edges left, at least \(q^{27}/2\)
+for \(q\ge2^{26}\). A copy of \(H_m\)
+with line bases would still need \(m\) petals disjoint outside the
+core. At most \(7540^7\) can be nonsingular, and any choice of 25
+of the others would have caused that core to lose an edge. Thus
+\(m\ge m_0\) is impossible. Point bases, \(K\) and \(C_6\) were
+already excluded before thinning. Since we use \(2q^{21}\) vertices,
+this proves the lower exponent \(27/21=9/7\). Taking \(q\) through
+powers of three and padding by isolates proves the assertion for
+every sufficiently large \(n\).
+
+\section{Comparison, verification and remaining questions}\label{scope}
+
+The random algebraic method of Bukh~\cite{B} and Bukh and
+Conlon~\cite{BC} underlies the thinning construction. Their
+finite-field point-count dichotomy~\cite[Lemma~2.7]{BC} can also
+be applied to the same affine chart to give the exponent $9/7$
+with a threshold depending on that dichotomy. The value-and-gradient
+argument here supplies an elementary proof with the explicit
+threshold $7540^7+25$, uniformly in odd characteristic.
+For comparison, fix a core and let $X$ count its surviving petals
+in a value-only thinning using a random polynomial of total degree
+at most $359$, as above. Independence of edge values gives
+\[
+\mathbb E\bigl[\boldsymbol 1_{\text{core survives}}(X)_{25}\bigr]
+\le Q^{25}q^{-180}=q^{-5}.
+\]
+Here $(X)_{25}$ is the falling factorial. A bounded-or-large dichotomy for the constructible
+parameter set, with large meaning at least $q/2$, bounds the expected
+number of large surviving cores by
+$Q^8 q^{-5}/(q/4)^{25}=4^{25}q^{26}$ for sufficiently large $q$.
+This gives the same exponent with an unspecified fixed bound for the
+small fibres. The explicit derivative argument avoids this
+point-count input.
+No optimality is claimed for this threshold. Derivative conditions
+over finite fields also occur in the smoothness arguments of
+Poonen~\cite{Poonen} and Bucur and Kedlaya~\cite{BK}.
+The present tests restrict one polynomial to seven moving incidences
+of a prescribed quadrangle.
+For another coefficient-space approach, Yang~\cite[Proposition~4.2
+and Corollary~4.3]{Yang} proves generic fibre finiteness for balanced
+rooted graphs in a symmetric random algebraic model. That argument
+provides a fixed forbidden power without an explicit bound on its
+size. Here the coordinate model is a fixed incidence geometry and
+the seven injective edge differentials give a direct uniform bound.
+
+The proof is independent of finite enumeration. The accompanying
+programs check small instances of the templates and local derivatives.
+The prime charts of orders two and three contain no complete
+line-oriented petals. The rank-seven conclusion over an extension
+field follows from Section~\ref{thinning}.
+
+The individual upper exponent for $H_m$, the sharp exponent of
+$\operatorname{ex}(n,\{J,K\})$, and whether $C_6$ is needed in
+$\mathcal F_m$ remain undetermined here. Dropping $K$ or $H_m$
+from $\mathcal F_m$ leaves an extremal number of order $n^{4/3}$,
+as the geometric witnesses show. The effect of dropping $C_6$
+is not settled by the present argument.
+
+\paragraph{AI assistance.}
+AI systems assisted with mathematical exploration, proof checking,
+literature searches, computation and exposition. The author is
+responsible for the statements, proofs and references.
+
+\begin{thebibliography}{99}
+\bibitem{ES} P. Erd\H{o}s and M. Simonovits,
+Compactness results in extremal graph theory,
+\emph{Combinatorica} \textbf{2} (1982), 275--288.
+\printdoi{10.1007/BF02579234}.
+\bibitem{W} Y. Wigderson,
+\emph{The Erd\H{o}s--Simonovits compactness conjecture needs more assumptions},
+undated note. \url{https://n.ethz.ch/~ywigderson/math/static/Compactness.pdf}.
+\bibitem{O} OpenAI,
+\emph{Ten Advances in Mathematics and Theoretical Computer Science},
+Chapter~10, Counterexamples to the Compactness and Degeneracy Conjectures
+for Extremal Numbers, pp.~236--249, updated 6 August 2026.
+\url{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}.
+\bibitem{T} G. Tardos,
+Extremal theory of vertex or edge ordered graphs,
+in \emph{Surveys in Combinatorics 2019}, London Mathematical Society
+Lecture Note Series \textbf{456}, Cambridge University Press, 2019,
+221--236. \printdoi{10.1017/9781108649094.008}.
+\href{https://www.renyi.hu/~tardos/bcc19.pdf}{Author's version},
+pp.~16--17 and reference~[10].
+\bibitem{CJL} D. Conlon, J. Lee and O. Janzer,
+More on the extremal number of subdivisions,
+\emph{Combinatorica} \textbf{41} (2021), 465--494.
+\printdoi{10.1007/s00493-020-4202-1}. Numbering follows \arxiv{1903.10631v2}.
+\bibitem{JS} T. Jiang and R. Seiver,
+Tur\'an numbers of subdivided graphs,
+\emph{SIAM J. Discrete Math.} \textbf{26} (2012), 1238--1255.
+\printdoi{10.1137/100819254}.
+\bibitem{GKT} E. Gy\H{o}ri, S. Kensell and C. Tompkins,
+Making a $C_6$-free graph $C_4$-free and bipartite,
+\emph{Discrete Appl. Math.} \textbf{209} (2016), 133--136.
+\printdoi{10.1016/j.dam.2015.06.008}.
+\bibitem{PT} S. E. Payne and J. A. Thas,
+\emph{Finite Generalized Quadrangles}, second edition,
+EMS Series of Lectures in Mathematics, European Mathematical Society,
+2009. \printdoi{10.4171/066}.
+\bibitem{Benson} C. T. Benson,
+Minimal regular graphs of girths eight and twelve,
+\emph{Canad. J. Math.} \textbf{18} (1966), 1091--1094.
+\printdoi{10.4153/CJM-1966-109-8}.
+\bibitem{BS} J. A. Bondy and M. Simonovits,
+Cycles of even length in graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{16} (1974), 97--105.
+\printdoi{10.1016/0095-8956(74)90052-5}.
+\bibitem{B} B. Bukh,
+Random algebraic construction of extremal graphs,
+\emph{Bull. Lond. Math. Soc.} \textbf{47} (2015), 939--945.
+\printdoi{10.1112/blms/bdv062}.
+\bibitem{BC} B. Bukh and D. Conlon,
+Rational exponents in extremal graph theory,
+\emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757.
+\printdoi{10.4171/JEMS/798}.
+\bibitem{Poonen} B. Poonen,
+Bertini theorems over finite fields,
+\emph{Ann. of Math. (2)} \textbf{160} (2004), 1099--1127.
+\printdoi{10.4007/annals.2004.160.1099}.
+\bibitem{BK} A. Bucur and K. S. Kedlaya,
+The probability that a complete intersection is smooth,
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{24} (2012), 541--556.
+\printdoi{10.5802/jtnb.810}. \arxiv{1003.5222}.
+\bibitem{Yang} Y. Yang,
+\emph{Single-graph rational exponents in mixed multicolour Ramsey theory},
+preprint, 19 October 2026. \arxiv{2610.26061}.
+\end{thebibliography}
+\end{document}

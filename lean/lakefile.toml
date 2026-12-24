@@ -1,0 +1,20 @@
+name = "compactness_lean"
+version = "0.1.0"
+keywords = ["math", "combinatorics", "extremal-graph-theory", "compactness", "lean4"]
+defaultTargets = ["Compactness", "Checks"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Compactness"
+
+[[lean_lib]]
+name = "Checks"
